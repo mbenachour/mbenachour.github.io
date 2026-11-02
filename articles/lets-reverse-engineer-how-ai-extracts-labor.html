@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let’s Reverse Engineer How AI Extracts Labor · Mohamed Ben Achour</title>
+  <meta name="description" content="Software has never been cheaper to produce, yet engineering labor has rarely felt less secure. Both things are true at once, and for the same reason: companies do not buy labor for its own sake, they buy">
+  <style>
+    :root { color-scheme: dark; --bg:#050a12; --panel:#0a1626; --text:#eef7ff; --muted:#a9bed3; --line:rgba(94,234,255,.28); --accent:#5eeaff; --accent-2:#8bffb0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-system, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 18% 0%, rgba(94,234,255,.18), transparent 30rem), linear-gradient(180deg,#03060b 0%, var(--bg) 46%, #02040a 100%); color:var(--text); line-height:1.7; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    .wrap { width:min(820px, calc(100% - 40px)); margin:0 auto; }
+    header { padding:28px 0 6px; } nav { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .brand { font-weight:800; color:var(--text); } .nav-links { display:flex; gap:18px; flex-wrap:wrap; font-size:.95rem; }
+    h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.15; letter-spacing:-.03em; margin:30px 0 10px; }
+    .meta { color:var(--muted); font-size:.9rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:26px; }
+    .content img { max-width:100%; height:auto; border-radius:12px; }
+    .content figure { margin:24px 0; } .content figcaption { color:var(--muted); font-size:.9rem; text-align:center; }
+    .content pre { overflow:auto; background:var(--panel); border:1px solid rgba(94,234,255,.16); padding:16px; border-radius:12px; }
+    .content code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.92em; }
+    .content blockquote { border-left:3px solid var(--accent); margin:20px 0; padding:4px 18px; color:var(--muted); }
+    .content table { display:block; overflow-x:auto; border-collapse:collapse; } .content td, .content th { border:1px solid rgba(255,255,255,.14); padding:6px 10px; }
+    .content iframe { max-width:100%; }
+    .origin { border-top:1px solid rgba(255,255,255,.1); margin-top:38px; padding-top:16px; color:var(--muted); font-size:.92rem; }
+    footer { padding:26px 0 46px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">Mohamed Ben Achour</a>
+      <div class="nav-links">
+        <a href="../articles.html">Articles</a>
+        <a href="https://github.com/mbenachour">GitHub</a>
+        <a href="https://huggingface.co/mbenachour">Hugging Face</a>
+        <a href="https://mohamedbenachour.net">Blog</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Let’s Reverse Engineer How AI Extracts Labor</h1>
+    <div class="meta">November 2, 2026 · Uncategorized</div>
+    <figure class="content"><img src="../assets/posts/lets-reverse-engineer-how-ai-extracts-labor.webp" alt="A developer stepping out of a giant corporate machine toward his own product and customers"></figure>
+    <div class="content">
+
+<h2>The paradox</h2>
+
+<p>Software has never been cheaper to produce, yet engineering labor has rarely felt less secure. Both things are true at once, and for the same reason: companies do not buy labor for its own sake, they buy output. When AI raises the output of each engineer, a firm can ship the same roadmap with fewer people, delay hiring, and assign broader responsibilities to the people it keeps. The software market can grow while the market for software workers shrinks, because the two were never quite the same thing.</p>
+
+<h2>What extraction actually looks like</h2>
+
+<p>Labor extraction is broader than replacement, which is only the visible part of the story. Extraction is what happens when productivity rises and wages, headcount, and job security do not rise with it. AI accelerates the process because it converts parts of knowledge work into repeatable, machine assisted tasks. Drafting, testing, documentation, support, and basic analysis all produce a usable first version quickly now, and the human work shifts toward reviewing, integrating, and being accountable for the result. That is real work, but it is work that can be spread across fewer people.</p>
+
+<p>The effects show up at both ends of the career ladder. Junior engineers lose the routine tasks they used to learn from, so the pipeline into the profession narrows. Senior engineers are asked to supervise more systems, coordinate more work, and absorb more risk. In between, a larger pool of qualified people competes for a smaller number of openings, which gives employers more leverage over pay, hiring timelines, and specialization. None of this requires a dramatic moment of mass replacement. It happens gradually, through hiring freezes, attrition, and reorganizations that are easy to describe as efficiency.</p>
+
+<h2>What reverse engineering means here</h2>
+
+<p>Reverse engineering, in ordinary engineering practice, is a two step move. You take apart a system you did not build in order to understand how it works, and then you build your own version of it. Applied to the labor market, the system under examination is the one that converts an engineer's hours into a firm's recurring revenue: labor becomes a product, the product is priced and distributed, the sale becomes a subscription, and the subscription becomes an asset on the firm's balance sheet. AI has changed the first step of that chain by making production cheap. The extraction happens in the later steps, which are the ones engineers are seldom shown.</p>
+
+<p>That is also where the response lies. Building your own product is, in economic terms, a move up the value chain. The employer sits between the engineer's labor and the customer who ultimately pays for it, and he collects the difference. An engineer who builds and distributes a product removes that middleman from his own work and takes the later steps of the chain, pricing, distribution, and the customer relationship, into his own hands. Reverse engineering the extraction system and then climbing the chain it reveals are the same project described twice.</p>
+
+<h2>The opening is at the edges</h2>
+
+<p>Nobody needs to rebuild Microsoft Office, and trying to outbuild a large incumbent across its whole product line is usually a mistake. Incumbents are strongest at the center of a market, where their scale and brand matter most. They are weaker at the edges, where customers have specific workflows and the big product fits them only approximately. Scheduling, estimating, billing support, customer intake, reporting, inventory, follow up, document handling: in industry after industry there is work that costs people time every week and that existing software handles poorly. A small, focused product that handles one of those jobs well can take customers from a larger rival, not by being bigger, but by being better fitted and cheaper to run.</p>
+
+<p>Distribution, trust, and a place inside the customer's habits are the real bottlenecks now, because the models and the code generation are available to everyone, including the incumbents. What is not equally available is detailed knowledge of one industry's edge cases and a direct relationship with the people who have the problem. The first test of an idea is therefore not whether it is technically impressive but whether someone will pay to make the problem go away, and then pay again the next month. Payment and renewal are information that no amount of building can substitute for.</p>
+
+<h2>Ownership, with its limits stated plainly</h2>
+
+<p>None of this is a complete answer to a labor market problem, and it should not be presented as one. Most small products fail, distribution is genuinely difficult, and many engineers have limited time, savings, or access to customers. Policy matters here as well. Interoperability lowers the cost of switching away from large platforms, limits on noncompete agreements make it easier for people to leave and build, and portable benefits reduce the personal risk of stepping outside an employer. Individual strategy and public rules shape the outcome together.</p>
+
+<p>Still, the forms that give builders a claim on what they produce are varied: small software firms, partnerships with domain experts, cooperatives, open source projects with paid hosting or support, and services that are gradually turned into products. What they share is ownership, understood not as an identity but as a claim on revenue that continues after the hours are spent. Most engineers currently sell their time into systems they do not control, and AI is making that time more productive while making it less scarce. The question the technology actually poses is not whether software will get cheaper to build. It will. The question is whether engineers remain only an input into other people's products, or whether some of them use the same collapse in production costs to build products of their own, in the many markets where the incumbents are broad, expensive, and beatable.</p>
+    </div>
+    <p class="origin">Originally published on mohamedbenachour.net on November 2, 2026. <a href="https://mohamedbenachour.net/2026/11/02/lets-reverse-engineer-how-ai-extracts-labor/">View the original post</a>.</p>
+  </main>
+  <footer class="wrap"><span>© 2026 Mohamed Ben Achour</span></footer>
+</body>
+</html>
