@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-11-03",
+  "modified": "2026-11-03",
+  "slug": "hitting-the-limits-of-git",
+  "title": "Hitting the Limits of Git",
+  "url": "https://mohamedbenachour.net/2026/11/03/hitting-the-limits-of-git/",
+  "local_url": "articles/hitting-the-limits-of-git.html",
+  "categories": [
+   "Uncategorized"
+  ],
+  "excerpt": "AI agents now write code faster than the systems built to store it can handle. Anthropic and OpenAI both hit that limit this year. Both rebuilt their source control. One kept Git. One replaced it.…"
+ },
+ {
   "date": "2026-11-02",
   "modified": "2026-11-02",
   "slug": "lets-reverse-engineer-how-ai-extracts-labor",

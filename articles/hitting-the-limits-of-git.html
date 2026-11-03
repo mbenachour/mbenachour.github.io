@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hitting the Limits of Git · Mohamed Ben Achour</title>
+  <meta name="description" content="AI agents now write code faster than the systems built to store it can handle. Anthropic and OpenAI both hit that limit this year. Both rebuilt their source control. One kept Git. One replaced it.">
+  <style>
+    :root { color-scheme: dark; --bg:#050a12; --panel:#0a1626; --text:#eef7ff; --muted:#a9bed3; --line:rgba(94,234,255,.28); --accent:#5eeaff; --accent-2:#8bffb0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-system, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 18% 0%, rgba(94,234,255,.18), transparent 30rem), linear-gradient(180deg,#03060b 0%, var(--bg) 46%, #02040a 100%); color:var(--text); line-height:1.7; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    .wrap { width:min(820px, calc(100% - 40px)); margin:0 auto; }
+    header { padding:28px 0 6px; } nav { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .brand { font-weight:800; color:var(--text); } .nav-links { display:flex; gap:18px; flex-wrap:wrap; font-size:.95rem; }
+    h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.15; letter-spacing:-.03em; margin:30px 0 10px; }
+    .meta { color:var(--muted); font-size:.9rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:26px; }
+    .content img { max-width:100%; height:auto; border-radius:12px; }
+    .content figure { margin:24px 0; } .content figcaption { color:var(--muted); font-size:.9rem; text-align:center; }
+    .content pre { overflow:auto; background:var(--panel); border:1px solid rgba(94,234,255,.16); padding:16px; border-radius:12px; }
+    .content code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.92em; }
+    .content blockquote { border-left:3px solid var(--accent); margin:20px 0; padding:4px 18px; color:var(--muted); }
+    .content table { display:block; overflow-x:auto; border-collapse:collapse; } .content td, .content th { border:1px solid rgba(255,255,255,.14); padding:6px 10px; }
+    .content iframe { max-width:100%; }
+    .origin { border-top:1px solid rgba(255,255,255,.1); margin-top:38px; padding-top:16px; color:var(--muted); font-size:.92rem; }
+    footer { padding:26px 0 46px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">Mohamed Ben Achour</a>
+      <div class="nav-links">
+        <a href="../articles.html">Articles</a>
+        <a href="https://github.com/mbenachour">GitHub</a>
+        <a href="https://huggingface.co/mbenachour">Hugging Face</a>
+        <a href="https://mohamedbenachour.net">Blog</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Hitting the Limits of Git</h1>
+    <div class="meta">November 3, 2026 · Uncategorized</div>
+    <figure class="content"><img src="../assets/posts/hitting-the-limits-of-git.webp" alt="Hundreds of small robot coders pouring streams of code into a cracking, overflowing repository tree while two new structures are built beside it"></figure>
+    <div class="content">
+
+<p>AI agents now write code faster than the systems built to store it can handle. Anthropic and OpenAI both hit that limit this year. Both rebuilt their source control. One kept Git. One replaced it.</p>
+<h2>The numbers</h2>
+<p>Anthropic merged about 2,500 changes a day in May 2026 and more than 30,000 a day in September 2026 (Anthropic Source Control Team, "Redesigning source control at Anthropic," Anthropic Engineering, October 13, 2026). Its main branch history is close to 100 gigabytes. Its testing systems check out code about 25 million times a day.</p>
+<p>OpenAI's commits to its main branch grew 1,378 percent from the first quarter of 2024 to the third quarter of 2026, with 2,442 percent expected by the end of 2026 (Aaron Friel, Taylor Blau and Ted Nyman, "Scaling Git at OpenAI," OpenAI, November 2, 2026).</p>
+<p>The result was the same at both companies. Anthropic says source control became its biggest development bottleneck. OpenAI says its Git backend fell below 90 percent reliability, with slow fetches and failed merges.</p>
+<p>Agents caused this. Claude and Codex write and submit code in parallel, continuously. Writing code is no longer the slow part. Storing, merging and testing it is.</p>
+<h2>Why Git breaks here</h2>
+<p>Git was built in 2005 for human developers working apart, often offline. Every user gets a full copy of the repository, including its full history. The server builds a custom packfile for each request. Changes wait in a single order to keep the repository consistent.</p>
+<p>Each of those choices costs little at human scale and a lot at agent scale. Full copies mean Anthropic had to run several hundred Git mirrors just to serve requests. Custom packfiles mean the same work is repeated millions of times. A single order means parallel work waits in one line.</p>
+<p>Agents do not need Git's main benefit. They are always online and work inside data centers. They do not need a full copy of a repository on a local machine.</p>
+<h2>OpenAI kept Git and rebuilt the server</h2>
+<p>OpenAI's system is Pando, a Git compatible backend in production since April 2026. Developers and agents still use standard Git commands. No one had to learn a new tool.</p>
+<p>Pando changes two things. It coordinates each branch separately, so unrelated branches move in parallel and only pushes to the same branch wait. And it stores packfiles instead of building a new one for each client, then serves them from a regional cache called Express, with hit rates above 99 percent.</p>
+<p>OpenAI reports median push latency down nearly 80 percent, merge reliability at 99.99 percent, nearly a petabyte of Git data delivered per day, and more than 57 terabytes in its peak hour (Friel, Blau and Nyman, "Scaling Git at OpenAI," OpenAI, November 2, 2026). One engineer designed the core. Teams of Codex agents implemented it in ten weeks.</p>
+<h2>Anthropic replaced Git</h2>
+<p>Anthropic's system is Scion, built by seven people in five months. The whole company migrated off Git. The same team also built a code review tool, Antique, plus code search and access control, because replacing Git meant replacing the tools built on top of it.</p>
+<p>Scion reverses Git's design. The client is assumed to be always online. The server performs commits, merges, rebases and history queries. Clients keep only a small local cache.</p>
+<p>Anthropic reports Scion uses 200 times less processing capacity and memory than its old Git mirrors, checkouts are about 100 times faster, and its testing systems recovered 25 percent of their capacity (Anthropic Source Control Team, "Redesigning source control at Anthropic," Anthropic Engineering, October 13, 2026). Claude helped build it. An early Claude Mythos Preview rewrote the Git to Scion ingestion pipeline to use 20 times less memory and run four times faster.</p>
+<h2>What this means</h2>
+<p>Most teams do not need either system. Anthropic itself says Scion is not a suitable replacement for Git for general use. It only makes sense for enormous monorepos worked on mainly by agents.</p>
+<p>Three things follow for everyone else.</p>
+<p>First, the bottleneck in software development has moved from writing code to verifying it. Review, build, testing and security now face the same load source control just did.</p>
+<p>Second, both systems are private. If agent scale infrastructure stays inside the labs, the labs' advantage compounds, because their agents also built the infrastructure. Anthropic says it wants to bring Scion's ideas back to Git with GitHub, GitLab and the open source community. OpenAI says it is exploring sharing Pando's technology and has submitted fixes to Git itself.</p>
+<p>Third, Git is not obsolete. It is being outgrown at the top end, by the two companies pushing agent coding furthest. Everyone else will feel this later, in weaker form, as agent coding spreads.</p>
+<p>Git lasted 20 years because it matched how humans write code. Anthropic and OpenAI are now rebuilding source control to match how agents write code. The open question is whether those rebuilds stay private or become the next version of the shared tool.</p>
+<h2>Sources</h2>
+<p>Aaron Friel, Taylor Blau and Ted Nyman, "Scaling Git at OpenAI," OpenAI, November 2, 2026.</p>
+<p>Anthropic Source Control Team, "Redesigning source control at Anthropic," Anthropic Engineering, October 13, 2026.</p>
+
+    </div>
+    <p class="origin">Originally published on mohamedbenachour.net on November 3, 2026. <a href="https://mohamedbenachour.net/2026/11/03/hitting-the-limits-of-git/">View the original post</a>.</p>
+  </main>
+  <footer class="wrap"><span>© 2026 Mohamed Ben Achour</span></footer>
+</body>
+</html>
