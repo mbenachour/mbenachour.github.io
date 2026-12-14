@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Ate the World. Now AI Is Eating Software. · Mohamed Ben Achour</title>
+  <meta name="description" content="In 2011, Marc Andreessen wrote that software was eating the world. His core argument was cost. Running a basic internet application cost about $150,000 a month in 2000. By 2011, on cloud infrastructure, it cost about.">
+  <style>
+    :root { color-scheme: dark; --bg:#050a12; --panel:#0a1626; --text:#eef7ff; --muted:#a9bed3; --line:rgba(94,234,255,.28); --accent:#5eeaff; --accent-2:#8bffb0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-system, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 18% 0%, rgba(94,234,255,.18), transparent 30rem), linear-gradient(180deg,#03060b 0%, var(--bg) 46%, #02040a 100%); color:var(--text); line-height:1.7; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    .wrap { width:min(820px, calc(100% - 40px)); margin:0 auto; }
+    header { padding:28px 0 6px; } nav { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .brand { font-weight:800; color:var(--text); } .nav-links { display:flex; gap:18px; flex-wrap:wrap; font-size:.95rem; }
+    h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.15; letter-spacing:-.03em; margin:30px 0 10px; }
+    .meta { color:var(--muted); font-size:.9rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:26px; }
+    .content img { max-width:100%; height:auto; border-radius:12px; }
+    .content figure { margin:24px 0; } .content figcaption { color:var(--muted); font-size:.9rem; text-align:center; }
+    .content pre { overflow:auto; background:var(--panel); border:1px solid rgba(94,234,255,.16); padding:16px; border-radius:12px; }
+    .content code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.92em; }
+    .content blockquote { border-left:3px solid var(--accent); margin:20px 0; padding:4px 18px; color:var(--muted); }
+    .content table { display:block; overflow-x:auto; border-collapse:collapse; } .content td, .content th { border:1px solid rgba(255,255,255,.14); padding:6px 10px; }
+    .content iframe { max-width:100%; }
+    .origin { border-top:1px solid rgba(255,255,255,.1); margin-top:38px; padding-top:16px; color:var(--muted); font-size:.92rem; }
+    footer { padding:26px 0 46px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="../index.html">Mohamed Ben Achour</a>
+      <div class="nav-links">
+        <a href="../articles.html">Articles</a>
+        <a href="https://github.com/mbenachour">GitHub</a>
+        <a href="https://huggingface.co/mbenachour">Hugging Face</a>
+        <a href="https://mohamedbenachour.net">Blog</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Software Ate the World. Now AI Is Eating Software.</h1>
+    <div class="meta">December 14, 2026 · Uncategorized</div>
+    <figure class="content"><img src="../assets/posts/software-ate-the-world-now-ai-is-eating-software.webp" alt="An hourglass whose top chamber holds a neat stack of solid cubes that lose their shape through the neck and land below as loose sand"></figure>
+    <div class="content">
+
+
+<p>In 2011, Marc Andreessen wrote that software was eating the world. His core argument was cost. Running a basic internet application cost about $150,000 a month in 2000. By 2011, on cloud infrastructure, it cost about $1,500. A hundredfold drop in the cost of running software is what let software eat industry after industry.</p>
+<p>AI is now doing the same thing one layer up. It is collapsing the cost of producing software. The eater becomes the eaten, and every software company is now the incumbent in someone else's disruption story.</p>
+<p>The old buy vs build decision ran on build cost. Build what is core to the business, buy what is not, and let vendors carry the maintenance. That logic assumed building was slow and expensive. The assumption no longer holds. AI coding tools cut build time from quarters to weeks, and maintenance got cheaper alongside it.</p>
+<p>The shift is already measurable. In McKinsey's State of AI 2026 survey (McKinsey &amp; Company, "The state of AI in 2026: On the road to ROI", McKinsey Global Survey, 2026; 1,719 respondents in 97 countries), 32 percent of organizations said they had decided against buying at least one software product or feature because agentic coding tools let them build it in house. Among AI high performers the share was nearly half. That figure counts purchases forgone, not contracts cancelled, and there is no prior year to compare it against. Even read conservatively, a third of buyers walking away from purchases they would once have signed is a structural change, not a blip.</p>
+<p>Utility software takes the damage first. A utility tool does one narrow job: convert a file, sync two systems, schedule a post, track a ticket. It holds no proprietary data, has no network effect, and creates no lock-in. Categories like it carry ten near-identical products, switching costs are low, and features get copied within a quarter. Price is the only lever left. When a customer can rebuild the tool in a weekend, the price ceiling collapses. Useful stopped being scarce.</p>
+<p>Klarna shows what survives. Klarna shut down Salesforce in 2024 and became the standard story for AI replacing SaaS. In March 2025, CEO Sebastian Siemiatkowski corrected the story in his own words: Klarna did not replace SaaS with a language model. It consolidated its data out of siloed tools into an internal stack, then used AI coding tools to build interfaces quickly on top of data it controlled. The code and the interface were the cheap, replaceable part. The consolidated data was the asset worth owning.</p>
+<p>That is the pattern. Software survives where it holds something AI cannot produce on demand: proprietary data that compounds with use, a network of users, regulatory standing that takes years to earn, distribution competitors cannot copy, or a workflow so deeply embedded that removing it breaks operations.</p>
+<p>The honest counterargument deserves a direct answer. Building is not free. Maintenance, security, and compliance do not collapse with code generation, and a vendor is partly a risk absorption layer. The productivity evidence is also mixed: in a 2025 study (Joel Becker, Nate Rush, Elizabeth Barnes, and David Rein, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", arXiv:2507.09089, 2025), experienced open source developers took 19 percent longer on real issues with early 2025 AI tools while believing they were faster. None of that saves utility software. It raises the bar for what is worth building, which is precisely the new decision.</p>
+<p>So the buy vs build question changes. The old question was whether you could build it cheaper. You usually can. The new question is whether owning it gives you something a competitor cannot rebuild in a month. Build where owning the data or the workflow pays for the maintenance. Buy everything else, at prices that will keep falling.</p>
+<p>Vendors face the mirror image. If a customer can rebuild your product in a weekend, discounting delays the end without changing it. The options are to own data, own a network, own a workflow, or be absorbed as a feature inside someone else's platform.</p>
+<p>Software ate the world by being cheaper to scale than what it replaced. AI is eating software for the same reason. The line between scarce software and commodity software moves every year, and it only moves one way.</p>
+
+    </div>
+    <p class="origin">Originally published on mohamedbenachour.net on December 14, 2026. <a href="https://mohamedbenachour.net/2026/12/14/software-ate-the-world-now-ai-is-eating-software/">View the original post</a>.</p>
+  </main>
+  <footer class="wrap"><span>© 2026 Mohamed Ben Achour</span></footer>
+</body>
+</html>
